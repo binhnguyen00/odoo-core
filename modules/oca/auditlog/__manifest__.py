@@ -7,7 +7,7 @@
     "author": "ABF OSIELL, Odoo Community Association (OCA)",
     "license": "AGPL-3",
     "website": "https://github.com/OCA/server-tools",
-    "category": "Tools",
+    "category": "OCA",
     "depends": ["base"],
     "data": [
         "security/res_groups.xml",
