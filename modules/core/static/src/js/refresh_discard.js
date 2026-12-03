@@ -2,7 +2,7 @@ import { useSubEnv } from "@odoo/owl";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { patch } from "@web/core/utils/patch";
 import { FormController } from "@web/views/form/form_controller";
-import { Refresher } from "@web_refresher/js/refresher.esm";
+import { Refresher } from "@core/js/refresher";
 
 // On forms the refresh button replaces "discard": Odoo's own reload would save pending changes.
 patch(FormController.prototype, {

@@ -8,7 +8,7 @@
   "category": "PA04",
   "author": "Bình Nguyễn",
   "version": "0.4",
-  "depends": ["base", "web", "mail", "web_refresher"],
+  "depends": ["base", "web", "mail"],
   "data": [
     "views/web_layout_templates.xml",
     "views/web_login_templates.xml",
@@ -22,6 +22,12 @@
       "core/static/src/css/login.scss",
     ],
     "web.assets_backend": [
+      # Refresher cloned from OCA web_refresher: loaded right after the control panel so primary extensions of it also get the button.
+      ("after", "web/static/src/search/control_panel/control_panel.js", "core/static/src/js/refresher.js"),
+      ("after", "web/static/src/search/control_panel/control_panel.js", "core/static/src/js/refresher_control_panel.js"),
+      ("after", "web/static/src/search/control_panel/control_panel.xml", "core/static/src/xml/refresher_control_panel.xml"),
+      "core/static/src/css/refresher.scss",
+      "core/static/src/xml/refresher.xml",
       "core/static/src/js/title_service_patch.js",
       "core/static/src/js/navbar_icon.js",
       "core/static/src/js/user_menu_items.js",
