@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-inherit="web.SearchBar" t-inherit-mode="extension">
+    <xpath expr="//input[hasclass('o_searchview_input')]" position="attributes">
+      <attribute name="t-on-keydown">onSearchKeydown</attribute>
+      <attribute name="placeholder">Tìm kiếm rồi nhấn Enter...</attribute>
+      <attribute name="t-att-value">state.query</attribute>
+    </xpath>
+    <xpath expr="//t[@t-call='web.SearchBar.Facets']" position="replace"/>
+    <xpath expr="//t[@t-set-slot='content']" position="replace"/>
+    <xpath expr="//SearchBarMenu" position="replace">
+      <FilterBar t-if="env.searchModel.searchMenuTypes.size"/>
+    </xpath>
+  </t>
+
+</templates>

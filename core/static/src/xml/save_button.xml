@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <!-- Move the status indicator out of the breadcrumbs, to the left of the cog menu added in cog_menu.xml. -->
+  <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+    <xpath expr="//Breadcrumbs/t[@t-set-slot='breadcrumb-status-indicator']/t" position="replace"/>
+
+    <xpath expr="//div[hasclass('o_control_panel_main_buttons')]/t[@t-slot='control-panel-additional-actions']" position="before">
+      <t t-if="!env.isSmall and !env.config.noBreadcrumbs" t-slot="control-panel-status-indicator"/>
+    </xpath>
+  </t>
+
+  <t t-inherit="web.FormStatusIndicator" t-inherit-mode="extension">
+    <!-- Hidden with d-none because "invisible" would leave a gap between the other buttons. -->
+    <xpath expr="//div[hasclass('o_form_status_indicator')]" position="attributes">
+      <attribute name="class">o_form_status_indicator align-items-center</attribute>
+      <attribute name="t-att-class">{ o_form_status_indicator_new_record: props.model.root.isNew, 'd-flex': props.model.root.isNew or displayButtons, 'd-none': !(props.model.root.isNew or displayButtons) }</attribute>
+    </xpath>
+
+    <xpath expr="//div[hasclass('o_form_status_indicator_buttons')]" position="attributes">
+      <attribute name="class">o_form_status_indicator_buttons d-flex gap-1</attribute>
+      <attribute name="t-att-class"/>
+    </xpath>
+
+    <xpath expr="//button[hasclass('o_form_button_save')]" position="attributes">
+      <attribute name="class">o_form_button_save btn btn-primary text-nowrap</attribute>
+      <attribute name="data-tooltip"/>
+      <attribute name="aria-label">Lưu</attribute>
+    </xpath>
+
+    <xpath expr="//button[hasclass('o_form_button_save')]/i" position="replace">
+      <i class="fa fa-floppy-o me-1" aria-hidden="true"/>Lưu
+    </xpath>
+
+    <!-- The refresh button discards pending changes instead, see refresh_discard.js. -->
+    <xpath expr="//button[hasclass('o_form_button_cancel')]" position="replace"/>
+    <xpath expr="//span[hasclass('text-danger')]" position="attributes">
+      <attribute name="data-tooltip">Không thể lưu. Hãy sửa lỗi, hoặc bấm Tải lại để hủy thay đổi.</attribute>
+    </xpath>
+  </t>
+
+</templates>

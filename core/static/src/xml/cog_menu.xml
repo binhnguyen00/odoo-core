@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+    <xpath expr="//Breadcrumbs/t[@t-set-slot='breadcrumb-additional-actions']/t" position="replace"/>
+
+    <xpath expr="//div[hasclass('o_control_panel_main_buttons')]" position="inside">
+      <t t-if="!env.isSmall and !env.config.noBreadcrumbs" t-slot="control-panel-additional-actions"/>
+    </xpath>
+  </t>
+
+  <!-- Extensions on web.CogMenu do not reach its primary children, so each one is extended. -->
+  <t t-inherit="web.CogMenu" t-inherit-mode="extension">
+    <xpath expr="//button[@data-hotkey='u']" position="attributes">
+      <attribute name="class">d-print-none btn btn-secondary text-nowrap</attribute>
+      <attribute name="t-att-class"/>
+    </xpath>
+    <xpath expr="//button[@data-hotkey='u']/i" position="replace">
+      <i class="fa fa-caret-down me-1" aria-hidden="true"/>Khác
+    </xpath>
+  </t>
+
+  <t t-inherit="web.FormCogMenu" t-inherit-mode="extension">
+    <xpath expr="//button[@data-hotkey='u']" position="attributes">
+      <attribute name="class">d-print-none btn btn-secondary text-nowrap</attribute>
+      <attribute name="t-att-class"/>
+    </xpath>
+    <xpath expr="//button[@data-hotkey='u']/i" position="replace">
+      <i class="fa fa-caret-down me-1" aria-hidden="true"/>Khác
+    </xpath>
+  </t>
+
+  <t t-inherit="web.ListCogMenu" t-inherit-mode="extension">
+    <xpath expr="//button[@data-hotkey='u']" position="attributes">
+      <attribute name="class">d-print-none btn btn-secondary text-nowrap</attribute>
+      <attribute name="t-att-class"/>
+    </xpath>
+    <xpath expr="//button[@data-hotkey='u']/i" position="replace">
+      <i class="fa fa-caret-down me-1" aria-hidden="true"/>Khác
+    </xpath>
+  </t>
+
+  <t t-inherit="web.KanbanCogMenu" t-inherit-mode="extension">
+    <xpath expr="//button[@data-hotkey='u']" position="attributes">
+      <attribute name="class">d-print-none btn btn-secondary text-nowrap</attribute>
+      <attribute name="t-att-class"/>
+    </xpath>
+    <xpath expr="//button[@data-hotkey='u']/i" position="replace">
+      <i class="fa fa-caret-down me-1" aria-hidden="true"/>Khác
+    </xpath>
+  </t>
+
+</templates>

@@ -1,0 +1,82 @@
+@include media-breakpoint-up(md) {
+  .o_control_panel .o_control_panel_breadcrumbs {
+    flex-wrap: wrap;
+    align-content: flex-end;
+    row-gap: .5rem !important;
+
+    > .o_breadcrumb {
+      order: -1;
+      flex-basis: 100%;
+    }
+
+    // Odoo's spacer wraps onto a third, empty line and pushes the buttons out of line with the search bar
+    > .me-auto {
+      display: none;
+    }
+  }
+}
+
+$mbf-breadcrumb-height: 38px;
+$mbf-breadcrumb-line: #e3e7ee;
+
+.mbf-breadcrumb-bar {
+  display: flex;
+  min-width: 0;
+  height: $mbf-breadcrumb-height;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid $mbf-breadcrumb-line;
+  border-radius: 10px;
+}
+
+.mbf-breadcrumb-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 1.25rem 0 2rem;
+  font-size: $font-size-base;
+  font-weight: 500;
+
+  &:first-child {
+    padding-left: 1.25rem;
+  }
+
+  a {
+    color: #6b7280;
+
+    &:hover {
+      color: $o-brand-primary;
+    }
+  }
+
+  &.active {
+    color: $o-brand-primary;
+  }
+
+  // Square rotated 45deg: its diagonal equals the bar height, then flattened into a chevron.
+  &:not(:last-child)::after {
+    $size: $mbf-breadcrumb-height * .707;
+
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: calc(50% - #{$size * .5});
+    right: -$size * .5;
+    width: $size;
+    height: $size;
+    border-top: 1px solid $mbf-breadcrumb-line;
+    border-right: 1px solid $mbf-breadcrumb-line;
+    transform: scaleX(.6) rotate(45deg);
+    pointer-events: none;
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .o_control_panel .o_control_panel_main {
+    align-items: flex-end !important;
+  }
+}

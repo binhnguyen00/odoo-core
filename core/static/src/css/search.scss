@@ -1,0 +1,150 @@
+$mbf-search-accent: #2a62b0;
+$mbf-search-border: rgba(30, 60, 100, .12);
+$mbf-search-muted: #6b7a90;
+$mbf-search-radius: 14px;
+
+.o_cp_searchview {
+  // Same height as the buttons beside it (buttons.scss); facets stay on one line and shrink instead of wrapping
+  .o_searchview {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 14px !important;
+    border: 1px solid $mbf-search-border;
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 40, 80, .05);
+    transition: border-color .2s ease, box-shadow .2s ease;
+
+    &:focus-within {
+      border-color: rgba(42, 98, 176, .45);
+      box-shadow: 0 0 0 3px rgba(42, 98, 176, .12);
+    }
+  }
+
+  .o_searchview_input_container {
+    flex-wrap: nowrap !important;
+    overflow: hidden;
+  }
+
+  .o_searchview_input {
+    min-width: 6rem;
+    font-size: .95em;
+  }
+
+  .o_searchview_icon {
+    color: $mbf-search-muted;
+  }
+
+  .o_searchview_dropdown_toggler {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid $mbf-search-border;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    background: #fff;
+    color: $mbf-search-muted;
+    box-shadow: 0 1px 2px rgba(15, 40, 80, .05);
+
+    &:hover,
+    &.show {
+      background: #f3f7fc;
+      color: $mbf-search-accent;
+    }
+  }
+
+  .o_searchview_facet {
+    flex-shrink: 1;
+    min-width: 0;
+    height: 26px;
+    border-radius: 6px !important;
+    background: #eef3fa !important;
+
+    .btn {
+      min-height: 0;
+    }
+
+    .o_searchview_facet_label {
+      border-radius: 6px 0 0 6px;
+    }
+
+    .o_facet_values {
+      border-radius: 0 6px 6px 0;
+    }
+  }
+}
+
+.o_search_bar_menu {
+  padding: 1.25rem 1.5rem !important;
+  border: 1px solid $mbf-search-border;
+  border-radius: $mbf-search-radius;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(15, 40, 80, .14);
+  gap: 1rem;
+
+  .o_dropdown_container {
+    padding: 0 1rem !important;
+    border-right: none !important;
+    border-left: 1px solid $mbf-search-border;
+
+    &:first-child {
+      padding-left: 0 !important;
+      border-left: none;
+    }
+  }
+
+  .o_dropdown_title {
+    font-size: .8rem !important;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: $mbf-search-muted;
+  }
+
+  .o_dropdown_container > div:first-child {
+    margin-bottom: .5rem !important;
+    padding: 0 !important;
+  }
+
+  .dropdown-divider {
+    margin: .4rem 0;
+    border-color: rgba(30, 60, 100, .08);
+  }
+
+  .dropdown-item,
+  .o_menu_item,
+  .o_item_option {
+    padding: .35rem .6rem;
+    border-radius: 8px;
+    font-size: .92rem;
+    transition: background-color .15s ease, color .15s ease;
+
+    &:hover {
+      background: #f1f6fc;
+      color: $mbf-search-accent;
+    }
+
+    &.selected {
+      color: $mbf-search-accent;
+      font-weight: 600;
+    }
+  }
+
+  .o_add_custom_filter {
+    color: $mbf-search-muted;
+  }
+}
+
+.o_searchview_autocomplete {
+  padding: 6px;
+  border: 1px solid $mbf-search-border;
+  border-radius: $mbf-search-radius;
+  box-shadow: 0 12px 32px rgba(15, 40, 80, .14);
+  overflow: hidden;
+
+  .o-dropdown-item {
+    border-radius: 8px;
+    padding-top: .4rem;
+    padding-bottom: .4rem;
+  }
+}

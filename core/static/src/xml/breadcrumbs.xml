@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-inherit="web.Breadcrumbs" t-inherit-mode="extension">
+    <xpath expr="//div[hasclass('o_breadcrumb')][1]" position="attributes">
+      <attribute name="t-if"/>
+      <attribute name="t-elif">collapsedBreadcrumbs.length || visiblePathBreadcrumbs.length</attribute>
+    </xpath>
+
+    <xpath expr="//div[hasclass('o_breadcrumb')][1]" position="before">
+      <div t-if="!env.isSmall" class="o_breadcrumb mbf-breadcrumb d-flex align-items-center min-w-0">
+        <ol class="mbf-breadcrumb-bar">
+          <li class="mbf-breadcrumb-item flex-shrink-0">
+            <a href="/odoo" title="Trang chủ" aria-label="Trang chủ"><i class="fa fa-home fa-lg"/></a>
+          </li>
+          <t t-foreach="props.breadcrumbs.slice(0, -1)" t-as="breadcrumb" t-key="breadcrumb.jsId">
+            <li class="mbf-breadcrumb-item" t-att-class="{ o_back_button: breadcrumb_last }" t-att-data-hotkey="breadcrumb_last and 'b'" t-on-click.prevent="breadcrumb.onSelected">
+              <a t-att-href="breadcrumb.url" class="text-truncate"><t t-call="web.Breadcrumb.Name"/></a>
+            </li>
+          </t>
+          <li class="mbf-breadcrumb-item o_last_breadcrumb_item active">
+            <span class="text-truncate"><t t-call="web.Breadcrumb.Name"/></span>
+          </li>
+        </ol>
+      </div>
+    </xpath>
+  </t>
+
+</templates>

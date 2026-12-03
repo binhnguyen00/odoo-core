@@ -1,0 +1,50 @@
+// Many2one autocomplete and select menu popups share the look of the navbar dropdown.
+$mbf-dropdown-hover-bg: #eef4fb;
+$mbf-dropdown-hover-color: #2a62b0;
+
+.o-autocomplete .o-autocomplete--dropdown-menu.dropdown-menu:not(.o_searchview_autocomplete),
+.o_select_menu_menu.dropdown-menu {
+  padding: 8px;
+  border: 1px solid rgba(30, 60, 100, .1);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(12, 38, 82, .18);
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  .dropdown-item,
+  .o-dropdown-item {
+    padding: .4rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    font-size: .95rem;
+    line-height: 1.3;
+    transition: background-color .15s ease, color .15s ease;
+
+    &:hover,
+    &:focus,
+    &.focus,
+    &.ui-state-active,
+    &.selected {
+      background: $mbf-dropdown-hover-bg;
+      color: $mbf-dropdown-hover-color;
+    }
+  }
+
+  .ui-menu-item + .ui-menu-item,
+  .dropdown-item + .dropdown-item {
+    margin-top: 2px;
+  }
+
+  .o_m2o_start_typing,
+  .o_m2o_no_result {
+    a.ui-menu-item-wrapper,
+    a.ui-state-active {
+      background: none;
+      color: #6b7a90;
+    }
+  }
+}
+
+.o_select_menu_menu .o_select_menu_searchbox {
+  padding: 2px 2px 6px;
+}

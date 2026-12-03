@@ -1,0 +1,14 @@
+$mbf-list-border-color: #dee2e6;
+
+.o_list_renderer .o_list_table {
+  thead th,
+  tbody td,
+  tfoot td {
+    border: 1px solid $mbf-list-border-color;
+  }
+
+  .o_list_record_selector,
+  .o_list_controller {
+    border: 1px solid $mbf-list-border-color;
+  }
+}

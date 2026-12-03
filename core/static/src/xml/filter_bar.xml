@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-name="core.FilterBarFieldPicker">
+    <div class="o_filter_bar_picker">
+      <div class="o_filter_bar_picker_search">
+        <i class="oi oi-search"/>
+        <input type="text"
+          class="o_input"
+          placeholder="Tìm nhanh..."
+          t-att-value="state.query"
+          t-on-input="onQueryInput"
+        />
+      </div>
+      <t t-foreach="selectedValues" t-as="selected" t-key="'selected_' + selected_index">
+        <CheckboxItem class="{ o_filter_bar_option: true, selected: true }"
+          checked="true"
+          closingMode="'none'"
+          onSelected="() => this.toggleOption(selected.value, selected.label)"
+        >
+          <span t-esc="selected.label"/>
+        </CheckboxItem>
+      </t>
+      <t t-foreach="state.options" t-as="option" t-key="'option_' + option_index">
+        <CheckboxItem t-if="!isSelected(option[0])"
+          class="{ o_filter_bar_option: true, selected: false }"
+          checked="false"
+          closingMode="'none'"
+          onSelected="() => this.toggleOption(option[0], option[1])"
+        >
+          <span t-esc="option[1]"/>
+        </CheckboxItem>
+      </t>
+      <div t-if="!state.options.length and !selectedValues.length" class="o_filter_bar_empty">Không có kết quả</div>
+    </div>
+  </t>
+
+  <t t-name="core.FilterBar.Filters">
+    <t t-set="currentGroup" t-value="null"/>
+    <t t-foreach="quickFilterItems" t-as="item" t-key="item.id">
+      <div t-if="currentGroup !== null and currentGroup !== item.groupNumber" class="dropdown-divider"/>
+      <CheckboxItem class="{ o_filter_bar_option: true, selected: item.isActive }"
+        checked="item.isActive"
+        closingMode="'none'"
+        onSelected="() => this.onFilterSelected({ itemId: item.id })"
+      >
+        <span t-esc="item.description"/>
+      </CheckboxItem>
+      <t t-set="currentGroup" t-value="item.groupNumber"/>
+    </t>
+
+    <div t-if="quickFilterItems.length and dateFilterItems.length" class="dropdown-divider"/>
+    <t t-foreach="dateFilterItems" t-as="item" t-key="item.id">
+      <AccordionItem description="item.description" selected="item.isActive">
+        <t t-set="subGroup" t-value="null"/>
+        <t t-foreach="item.options" t-as="option" t-key="option.id">
+          <div t-if="subGroup !== null and subGroup !== option.groupNumber" class="dropdown-divider"/>
+          <CheckboxItem class="{ o_filter_bar_option: true, selected: option.isActive }"
+            checked="option.isActive"
+            closingMode="'none'"
+            onSelected="() => this.onFilterSelected({ itemId: item.id, optionId: option.id })"
+          >
+            <span t-esc="option.description"/>
+          </CheckboxItem>
+          <t t-set="subGroup" t-value="option.groupNumber"/>
+        </t>
+      </AccordionItem>
+    </t>
+
+    <div t-if="pickerItems.length and (quickFilterItems.length or dateFilterItems.length)" class="dropdown-divider"/>
+    <t t-foreach="pickerItems" t-as="item" t-key="item.id">
+      <AccordionItem description="pickerLabel(item)" selected="item.isActive">
+        <FilterBarFieldPicker item="item"/>
+      </AccordionItem>
+    </t>
+
+    <div class="dropdown-divider"/>
+    <DropdownItem class="'o_menu_item o_filter_bar_advanced'" onSelected.bind="onAddCustomFilterClick">
+      <i class="fa fa-sliders me-2"/>Bộ lọc nâng cao...
+    </DropdownItem>
+  </t>
+
+  <t t-name="core.FilterBar.GroupBys">
+    <t t-foreach="groupByItems" t-as="item" t-key="item.id">
+      <t t-if="item.fieldType === 'properties'">
+        <PropertiesGroupByItem item="item" onGroup.bind="onGroupBySelected"/>
+      </t>
+      <t t-elif="item.options">
+        <AccordionItem description="item.description" selected="item.isActive">
+          <t t-foreach="item.options" t-as="option" t-key="option.id">
+            <CheckboxItem class="{ o_filter_bar_option: true, selected: option.isActive }"
+              checked="option.isActive ? true : false"
+              closingMode="'none'"
+              onSelected="() => this.onGroupBySelected({ itemId: item.id, optionId: option.id })"
+            >
+              <span t-esc="option.description"/>
+            </CheckboxItem>
+          </t>
+        </AccordionItem>
+      </t>
+      <t t-else="">
+        <CheckboxItem class="{ o_filter_bar_option: true, selected: item.isActive }"
+          checked="item.isActive"
+          closingMode="'none'"
+          onSelected="() => this.onGroupBySelected({ itemId: item.id })"
+        >
+          <span t-esc="item.description"/>
+        </CheckboxItem>
+      </t>
+    </t>
+    <t t-if="!hideCustomGroupBy and fields.length">
+      <div t-if="groupByItems.length" class="dropdown-divider"/>
+      <CustomGroupByItem fields="fields" onAddCustomGroup.bind="onAddCustomGroup"/>
+    </t>
+  </t>
+
+  <t t-name="core.FilterBar.Favorites">
+    <t t-set="sharedFavoritesItems" t-value="sharedFavorites"/>
+    <t t-set="favoriteItems" t-value="favorites"/>
+    <t t-foreach="favoriteItems" t-as="item" t-key="item.id">
+      <t t-call="web.SearchBarMenu.FavoriteItem"/>
+    </t>
+    <div t-if="favoriteItems.length" class="dropdown-divider"/>
+    <t t-foreach="sharedFavoritesItems" t-as="item" t-key="item.id">
+      <t t-call="web.SearchBarMenu.FavoriteItem"/>
+    </t>
+    <DropdownItem t-if="!this.state.sharedFavoritesExpanded"
+      class="'o_menu_item'"
+      closingMode="'none'"
+      onSelected.bind="() => this.state.sharedFavoritesExpanded = true"
+    >Xem thêm...</DropdownItem>
+    <div t-if="sharedFavoritesItems.length" class="dropdown-divider"/>
+    <t t-foreach="otherItems" t-as="item" t-key="item.key">
+      <t t-component="item.Component"/>
+    </t>
+  </t>
+
+  <t t-name="core.FilterBar">
+    <div class="o_filter_bar d-print-none">
+      <Dropdown t-if="env.searchModel.searchMenuTypes.has('filter')" menuClass="'o_filter_bar_menu'">
+        <button class="o_filter_bar_button btn" t-att-class="{ 'o_filter_bar_active': activeFilterCount }">
+          <i class="fa fa-filter"/>
+          <span>Bộ lọc</span>
+          <span t-if="activeFilterCount" class="o_filter_bar_badge" t-esc="activeFilterCount"/>
+          <i class="fa fa-angle-down o_filter_bar_caret"/>
+        </button>
+        <t t-set-slot="content">
+          <t t-call="core.FilterBar.Filters"/>
+        </t>
+      </Dropdown>
+
+      <Dropdown t-if="env.searchModel.searchMenuTypes.has('groupBy')" menuClass="'o_filter_bar_menu'">
+        <button class="o_filter_bar_button btn" t-att-class="{ 'o_filter_bar_active': activeGroupByCount }">
+          <i class="oi oi-group"/>
+          <span>Nhóm theo</span>
+          <span t-if="activeGroupByCount" class="o_filter_bar_badge" t-esc="activeGroupByCount"/>
+          <i class="fa fa-angle-down o_filter_bar_caret"/>
+        </button>
+        <t t-set-slot="content">
+          <t t-call="core.FilterBar.GroupBys"/>
+        </t>
+      </Dropdown>
+
+      <Dropdown t-if="env.searchModel.searchMenuTypes.has('favorite')" menuClass="'o_filter_bar_menu o_favorite_menu'">
+        <button class="o_filter_bar_button btn">
+          <i class="fa fa-star-o"/>
+          <span>Đã lưu</span>
+          <i class="fa fa-angle-down o_filter_bar_caret"/>
+        </button>
+        <t t-set-slot="content">
+          <t t-call="core.FilterBar.Favorites"/>
+        </t>
+      </Dropdown>
+
+      <button t-if="hasFacets" class="o_filter_bar_clear btn" t-on-click="clearAll">
+        <i class="fa fa-times"/>
+        <span>Xóa lọc</span>
+      </button>
+
+      <!-- Replaces the menus above when the control panel is crowded, see control_panel_compact.js -->
+      <Dropdown menuClass="'o_filter_bar_menu'">
+        <button class="o_filter_bar_button o_filter_bar_compact btn" t-att-class="{ 'o_filter_bar_active': activeFilterCount + activeGroupByCount }">
+          <i class="fa fa-sliders"/>
+          <span>Bộ lọc</span>
+          <span t-if="activeFilterCount + activeGroupByCount" class="o_filter_bar_badge" t-esc="activeFilterCount + activeGroupByCount"/>
+          <i class="fa fa-angle-down o_filter_bar_caret"/>
+        </button>
+        <t t-set-slot="content">
+          <t t-if="env.searchModel.searchMenuTypes.has('filter')">
+            <div class="o_filter_bar_section">Bộ lọc</div>
+            <t t-call="core.FilterBar.Filters"/>
+          </t>
+          <t t-if="env.searchModel.searchMenuTypes.has('groupBy')">
+            <div class="dropdown-divider"/>
+            <div class="o_filter_bar_section">Nhóm theo</div>
+            <t t-call="core.FilterBar.GroupBys"/>
+          </t>
+          <t t-if="env.searchModel.searchMenuTypes.has('favorite')">
+            <div class="dropdown-divider"/>
+            <div class="o_filter_bar_section">Đã lưu</div>
+            <t t-call="core.FilterBar.Favorites"/>
+          </t>
+          <t t-if="hasFacets">
+            <div class="dropdown-divider"/>
+            <DropdownItem class="'o_menu_item o_filter_bar_clear_item'" onSelected.bind="clearAll">
+              <i class="fa fa-times me-2"/>Xóa lọc
+            </DropdownItem>
+          </t>
+        </t>
+      </Dropdown>
+    </div>
+  </t>
+
+</templates>

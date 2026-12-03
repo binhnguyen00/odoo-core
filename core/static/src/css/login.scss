@@ -1,0 +1,152 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700&family=Roboto:wght@400..700&display=swap");
+
+$o-pa04-slate: #1f2937;
+
+.o_pa04_login {
+  min-height: 100vh;
+  background-color: #fff;
+  font-family: "Roboto", sans-serif;
+}
+
+.o_pa04_login_hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 11rem 1.5rem 3.5rem;
+  overflow: hidden;
+  background-color: #111827;
+  color: #fff;
+
+  // City outline, kept above the panel title
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 40px 40px 220px;
+    z-index: -2;
+    background: url("/core/static/src/img/haiphong.svg") center / contain no-repeat;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, #030712 10%, transparent 65%);
+  }
+
+  @include media-breakpoint-up(lg) {
+    width: 62%;
+    padding: 11rem 4rem 5rem;
+  }
+}
+
+.o_pa04_login_intro {
+  max-width: 42rem;
+
+  h1 {
+    margin: .75rem 0 0;
+    color: #ffd54a;
+    font-family: "Noto Serif", serif;
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.375;
+    text-transform: uppercase;
+
+    @include media-breakpoint-up(sm) {
+      font-size: 2.25rem;
+    }
+
+    @include media-breakpoint-up(xl) {
+      font-size: 3rem;
+    }
+  }
+}
+
+.o_pa04_login_organization {
+  margin: 0;
+  font-size: 1.125rem;
+  color: rgba(#fff, .8);
+}
+
+.o_pa04_login_description {
+  max-width: 32rem;
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.625;
+  color: rgba(#fff, .8);
+}
+
+.o_pa04_login_panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.o_pa04_login_box {
+  width: 100%;
+  max-width: 24rem;
+
+  .form-label {
+    font-weight: 400;
+  }
+
+  .form-control {
+    min-height: 40px;
+    border-radius: 6px;
+    font-size: 1rem;
+
+    &:focus {
+      border-color: $o-pa04-slate;
+      box-shadow: 0 0 0 2px rgba($o-pa04-slate, .15);
+    }
+  }
+
+  .btn-primary {
+    min-height: 48px;
+    border-color: $o-pa04-slate;
+    border-radius: 6px;
+    background-color: $o-pa04-slate;
+    font-size: 1rem;
+
+    &:hover {
+      border-color: lighten($o-pa04-slate, 8%);
+      background-color: lighten($o-pa04-slate, 8%);
+    }
+  }
+}
+
+.o_pa04_login_banner {
+  display: block;
+  width: 100%;
+  margin-bottom: 3rem;
+  border-radius: 1rem;
+}
+
+.o_pa04_login_heading {
+  margin-bottom: 2rem;
+  text-align: center;
+
+  h2 {
+    margin-bottom: .25rem;
+    font-size: 1.875rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: $text-muted;
+  }
+}
+
+// Sign-up and passkey are not offered; other providers under "- or -" stay visible. !important beats Bootstrap's d-flex
+.o_pa04_login_box {
+  a[href^="/web/signup"],
+  .passkey_login_link,
+  .o_login_auth:not(:has(.list-group-item:not(.passkey_login_link))) {
+    display: none !important;
+  }
+}

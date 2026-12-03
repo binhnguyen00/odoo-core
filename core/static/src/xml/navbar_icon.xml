@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+  <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+    <xpath expr="//div[hasclass('o_navbar_apps_menu')]//i[hasclass('oi-apps')]" position="replace">
+      <img t-if="companyLogoUrl" class="mbf-navbar-icon" t-att-src="companyLogoUrl" alt="Trang chủ"/>
+      <i t-else="" class="oi oi-apps"/>
+    </xpath>
+  </t>
+
+</templates>

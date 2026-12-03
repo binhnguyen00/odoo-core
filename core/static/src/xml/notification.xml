@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="web.NotificationWowl" t-inherit-mode="extension">
+        <xpath expr="//span[contains(@t-attf-class, 'o_notification_bar')]" position="replace">
+            <span
+                class="o_notification_icon d-flex align-items-center justify-content-center"
+                t-attf-class="o_notification_icon_{{props.type}}"
+            >
+                <i t-if="props.type === 'success'" class="fa fa-check-circle" />
+                <i t-elif="props.type === 'danger'" class="fa fa-times-circle" />
+                <i t-elif="props.type === 'warning'" class="fa fa-exclamation-triangle" />
+                <i t-elif="props.type === 'info'" class="fa fa-info-circle" />
+                <i t-else="" class="fa fa-bell" />
+            </span>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Shares the layout of the client login (client/src/pages/login.tsx), styled apart so the admin site is recognisable -->
+  <template
+    id="custom_login_layout"
+    inherit_id="web.login_layout"
+    name="PA04 Login Layout"
+  >
+    <xpath expr="//div[hasclass('container')]" position="replace">
+      <div class="o_pa04_login d-flex flex-column flex-lg-row">
+        <section class="o_pa04_login_hero">
+          <div class="o_pa04_login_intro">
+            <h1>Quản trị dữ liệu <span class="text-nowrap">An ninh Kinh tế</span></h1>
+            <p class="o_pa04_login_description">Quản lý lĩnh vực, bảng dữ liệu và các đối tượng hiển thị trên bản đồ.</p>
+          </div>
+        </section>
+
+        <div class="o_pa04_login_panel">
+          <div t-attf-class="o_pa04_login_box o_database_list {{login_card_classes}}">
+            <img class="o_pa04_login_banner" src="/core/static/src/img/pa04-banner.png" alt="Phòng An ninh Kinh tế, Công an thành phố Hải Phòng"/>
+            <t t-out="0"/>
+          </div>
+        </div>
+      </div>
+    </xpath>
+  </template>
+
+  <template
+    id="custom_login"
+    inherit_id="web.login"
+    name="PA04 Login Form"
+  >
+    <xpath expr="//form" position="before">
+      <div class="o_pa04_login_heading">
+        <h2>Đăng nhập quản trị</h2>
+        <p>Dành cho tài khoản được cấp quyền quản lý dữ liệu.</p>
+      </div>
+    </xpath>
+
+    <xpath expr="//label[@for='login']" position="replace">
+      <label for="login" class="form-label">Tài khoản</label>
+    </xpath>
+    <xpath expr="//input[@id='login']" position="attributes">
+      <attribute name="placeholder"/>
+    </xpath>
+
+    <xpath expr="//label[@for='password']" position="replace">
+      <label for="password" class="form-label">Mật khẩu</label>
+    </xpath>
+    <xpath expr="//input[@id='password']" position="attributes">
+      <attribute name="placeholder"/>
+    </xpath>
+
+    <xpath expr="//div[hasclass('oe_login_buttons')]/button[@type='submit']" position="replace">
+      <button type="submit" class="btn btn-primary">Đăng nhập</button>
+    </xpath>
+  </template>
+</odoo>

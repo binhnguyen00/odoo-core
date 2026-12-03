@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <t t-inherit="web.FormView.Buttons" t-inherit-mode="extension">
+    <xpath expr="//button[hasclass('o_form_button_remove')]" position="replace">
+      <button t-if="model.root.isInEdition and props.removeRecord" type="button" class="btn btn-danger o_form_button_remove" t-on-click="props.removeRecord" data-hotkey="x">
+        <i class="fa fa-trash me-1" aria-hidden="true"/>Xóa
+      </button>
+    </xpath>
+  </t>
+
+</templates>

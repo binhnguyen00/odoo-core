@@ -1,0 +1,89 @@
+$mbf-primary: #2a62b0;
+$mbf-primary-hover: #1f4f93;
+$mbf-primary-active: #1a4278;
+$mbf-primary-soft: #e8f0fa;
+$mbf-primary-rgb: 42, 98, 176;
+
+.btn-primary,
+.btn-fill-primary {
+  --btn-bg: #{$mbf-primary};
+  --btn-border-color: #{$mbf-primary};
+  --btn-hover-bg: #{$mbf-primary-hover};
+  --btn-hover-border-color: #{$mbf-primary-active};
+  --btn-focus-shadow-rgb: #{$mbf-primary-rgb};
+  --btn-active-color: #{$mbf-primary-active};
+  --btn-active-bg: #{$mbf-primary-soft};
+  --btn-active-border-color: #{$mbf-primary};
+  --btn-disabled-bg: #{$mbf-primary};
+  --btn-disabled-border-color: #{$mbf-primary};
+}
+
+.btn-link.btn-action:hover,
+.btn-link.btn-action:focus,
+.btn-link.btn-action.focus,
+.btn-link.text-action:hover,
+.btn-link.text-action:focus,
+.btn-link.text-action.focus {
+  color: $mbf-primary !important;
+}
+
+.o-dropdown.btn-secondary.show,
+.o-dropdown.btn-outline-secondary.show {
+  border-color: $mbf-primary;
+}
+
+.o_required_modifier {
+  --o-input-border-color: #{$mbf-primary};
+  --o-caret-color: #{$mbf-primary};
+}
+
+.o-mail-AutoresizeInput:not([disabled]):focus {
+  --o-input-border-color: #{$mbf-primary};
+}
+
+.o-mail-Composer-inputContainer:has(.o-mail-Composer-html:focus) {
+  --border-color: #{$mbf-primary};
+}
+
+.o_kanban_examples_dialog .o_notebook .nav-link.active {
+  background-color: $mbf-primary;
+}
+
+.o_list_renderer .o_data_row.o_selected_row > .o_data_cell.o_required_modifier:not(.o_readonly_modifier) {
+  border-bottom-color: $mbf-primary;
+}
+
+.o_base_settings_view .o_form_renderer .o_setting_container .settings_tab .selected {
+  box-shadow: inset 2px 0 0 $mbf-primary;
+}
+
+.o-we-tablepicker .o-we-cell.active {
+  background-color: $mbf-primary;
+}
+
+.o_datetime_picker .o_date_item_cell:hover,
+.o_datetime_picker .o_date_item_cell:focus {
+  --DateTimePicker__date-cell-border-color-hover: #{$mbf-primary};
+}
+
+.bg-o-color-1,
+.o_cc4 {
+  --background-color: #{$mbf-primary};
+  --o-cc-bg: #{$mbf-primary};
+  background-color: $mbf-primary !important;
+}
+
+.onlyoffice_link_container .onlyoffice_link_button {
+  background-color: $mbf-primary;
+}
+
+.o_web_client.o-mail-discuss-systray-menu-open .o_main_navbar,
+.bottom-sheet-open:not(.o_home_menu_background) .o_main_navbar {
+  background-color: $mbf-primary !important;
+  box-shadow: none;
+}
+
+// The form card uses the same corner radius as the buttons.
+.o_form_view .o_form_sheet {
+  border-radius: 10px;
+}

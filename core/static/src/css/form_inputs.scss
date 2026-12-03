@@ -1,0 +1,332 @@
+$mbf-field-border: #cdd4de;
+$mbf-field-border-hover: #98a5b8;
+$mbf-field-disabled-border: #dde1e7;
+$mbf-field-disabled-bg: #f1f3f6;
+$mbf-field-radius: 8px;
+$mbf-field-height: 34px;
+$mbf-field-padding-y: 5px;
+$mbf-field-padding-x: 10px;
+$mbf-field-caret-space: 28px;
+$mbf-field-label-spacing: 10px;
+
+// Titles, list cells, pagers, progress bars and borderless inputs are not outlined.
+$mbf-field: '.o_input:not(.border-0):not(.o_pager_value):not(.o_list_renderer .o_input):not(.o_progressbar_value .o_input):not(.oe_title .o_input)';
+
+// States only swap variables. Required fields deliberately look like any other field.
+.o_field_invalid {
+  --mbf-field-idle: #{$danger};
+  --mbf-field-hover: #{$danger};
+  --mbf-field-focus: #{$danger};
+  --mbf-field-ring: #{rgba($danger, .18)};
+  --mbf-field-bg: #{mix($danger, #fff, 6%)};
+}
+
+// Odoo flags the whole properties field as invalid but only marks the empty labels.
+.o_field_properties.o_field_invalid {
+  --mbf-field-idle: initial;
+  --mbf-field-hover: initial;
+  --mbf-field-focus: initial;
+  --mbf-field-ring: initial;
+  --mbf-field-bg: initial;
+}
+
+%mbf-field-box {
+  min-height: $mbf-field-height;
+  border: 1px solid var(--mbf-field-idle, #{$mbf-field-border});
+  border-radius: $mbf-field-radius;
+  background-color: var(--mbf-field-bg, #fff);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+%mbf-field-hover {
+  border-color: var(--mbf-field-hover, #{$mbf-field-border-hover});
+}
+
+%mbf-field-focus {
+  outline: 0;
+  border-color: var(--mbf-field-focus, #{$o-brand-primary});
+  box-shadow: 0 0 0 3px var(--mbf-field-ring, #{rgba($o-brand-primary, .15)});
+}
+
+%mbf-field-disabled {
+  border-color: $mbf-field-disabled-border;
+  background-color: $mbf-field-disabled-bg;
+  box-shadow: none;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.o_form_view,
+.modal {
+  #{$mbf-field} {
+    @extend %mbf-field-box;
+    padding: $mbf-field-padding-y $mbf-field-padding-x;
+
+    &:hover {
+      @extend %mbf-field-hover;
+    }
+
+    // Containers such as many2many tags hold the focused input inside them.
+    &:focus,
+    &:focus-within {
+      @extend %mbf-field-focus;
+    }
+
+    &:disabled,
+    &[readonly],
+    &.o_disabled {
+      @extend %mbf-field-disabled;
+    }
+
+    .o_input {
+      min-height: 0;
+      padding: 2px 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  // The record title has no border. Invalid titles keep Odoo's red tint.
+  .oe_title .o_input {
+    border: 0;
+    padding-left: 0;
+  }
+
+  div#{$mbf-field} {
+    padding-top: 3px;
+    padding-bottom: 3px;
+    align-items: center;
+  }
+
+  select#{$mbf-field} {
+    padding-left: $mbf-field-padding-x - 4px;
+  }
+
+  // Monetary stacks a ghost span (currency symbol) over the input, so the wrapper gets the outline.
+  div:has(> span.o_input.pe-none):not(.o_list_renderer div) {
+    @extend %mbf-field-box;
+
+    &:hover {
+      @extend %mbf-field-hover;
+    }
+
+    &:focus-within {
+      @extend %mbf-field-focus;
+    }
+
+    > #{$mbf-field} {
+      min-height: $mbf-field-height - 2px;
+      padding: $mbf-field-padding-y $mbf-field-padding-x;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    > span#{$mbf-field} {
+      top: 0;
+      left: 0;
+    }
+  }
+
+  .o_field_widget .o_input_dropdown > #{$mbf-field},
+  .o_field_widget .o_datepicker > #{$mbf-field},
+  .o_select_menu #{$mbf-field}.o_select_menu_toggler {
+    padding-right: $mbf-field-caret-space;
+  }
+
+  .o_input_dropdown .o_dropdown_button,
+  .o_datepicker .o_datepicker_button,
+  .o_select_menu .o_select_menu_caret {
+    top: 50%;
+    right: $mbf-field-padding-x;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
+  .o_select_menu #{$mbf-field}.o_select_menu_toggler {
+    width: 100%;
+  }
+
+  .o_select_menu .o_select_menu_caret {
+    visibility: visible;
+    pointer-events: none;
+  }
+
+  .o_list_renderer .o_select_menu .o_select_menu_caret {
+    right: 4px;
+  }
+
+  // Inputs followed by a suffix or a link: "%", call, send email, open URL.
+  .o_field_percentage > div,
+  .o_phone_content,
+  .o_field_email > div,
+  .o_field_url > div {
+    align-items: center;
+  }
+
+  .o_field_percentage > div:not(.o_list_renderer div) {
+    gap: 6px;
+  }
+
+  .o_field_char .o_field_input_buttons {
+    right: 4px;
+  }
+
+  .o_field_text .o_field_input_buttons {
+    top: 4px;
+    right: 4px;
+  }
+
+  // Fields with a fixed width in characters must not lose that width to the padding.
+  .o_field_widget[class*="o_input_"][class*="ch"] input:not(.o_list_renderer input) {
+    box-sizing: content-box;
+  }
+
+  // Property tags and many2many values have no .o_input of their own.
+  .o_property_field_value .o_field_property_tag:not(.readonly),
+  .o_property_field_value .o_field_property_many2many_value:not(.readonly) {
+    @extend %mbf-field-box;
+    align-items: center;
+    padding: 3px $mbf-field-padding-x;
+
+    &:hover {
+      @extend %mbf-field-hover;
+    }
+
+    &:focus-within {
+      @extend %mbf-field-focus;
+    }
+
+    #{$mbf-field} {
+      min-height: 0;
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  .o_field_html .odoo-editor-editable:not(.o_list_renderer div),
+  .o_field_html .note-editable:not(.o_list_renderer div) {
+    @extend %mbf-field-box;
+    min-height: 80px;
+    padding: $mbf-field-padding-y $mbf-field-padding-x;
+
+    &:hover {
+      @extend %mbf-field-hover;
+    }
+
+    &:focus {
+      @extend %mbf-field-focus;
+    }
+  }
+}
+
+// Labels sit above their inputs. Invoice-like subtotal footers stay side by side.
+.o_form_view .o_inner_group:not(.oe_subtotal_footer) {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 4px;
+
+  // Odoo spans titles and cells over two columns, partly through inline styles.
+  > * {
+    grid-column: auto !important;
+  }
+
+  // Bootstrap's mb-sm-0 on cells would otherwise remove the space between fields.
+  > .o_cell:not(.o_wrap_label),
+  > .o_wrap_field_boolean {
+    margin-bottom: $mbf-field-label-spacing !important;
+  }
+
+  // A checkbox stays on one line with its label: [x] Label
+  > .o_wrap_field_boolean {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+
+    > .o_wrap_input {
+      order: -1 !important;
+    }
+
+    .o_form_label,
+    .o_field_widget,
+    .form-check {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Properties fields have their own markup: a flex row with a fixed-width label.
+.o_form_view .o_property_field {
+  .o_field_property_label {
+    width: auto;
+  }
+
+  &.d-flex {
+    flex-direction: column !important;
+    gap: 4px;
+
+    // A checkbox stays on one line with its label: [x] Label
+    &:has(.o_property_field_value .o-checkbox) {
+      flex-direction: row-reverse !important;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+
+      .o_property_field_value {
+        width: auto !important;
+      }
+
+      .form-check {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// Readonly fields render as plain text, so they get a disabled-looking box.
+// Only value-like widgets are listed: checkboxes, images, tables, etc. keep their own look.
+$mbf-readonly-types: char, CopyClipboardChar, text, integer, float, float_time, monetary, percentage,
+  date, datetime, daterange, remaining_days, selection, reference, phone, email, url,
+  many2one, many2one_avatar, many2one_avatar_user,
+  many2many_tags, many2many_tags_avatar, many2many_avatar_user;
+
+%mbf-readonly-box {
+  display: block;
+  width: 100%;
+  min-height: $mbf-field-height;
+  padding: $mbf-field-padding-y $mbf-field-padding-x;
+  border: 1px solid $mbf-field-disabled-border;
+  border-radius: $mbf-field-radius;
+  background-color: $mbf-field-disabled-bg;
+  line-height: $mbf-field-height - 2 * $mbf-field-padding-y - 2px;
+}
+
+.o_form_view {
+  @each $type in $mbf-readonly-types {
+    .o_inner_group:not(.oe_subtotal_footer) .o_wrap_input > .o_field_widget.o_readonly_modifier.o_field_#{$type} {
+      @extend %mbf-readonly-box;
+    }
+  }
+
+  .o_field_properties.o_readonly_modifier .o_property_field_value > div:not(:has(.o-checkbox)):not(.o_property_field_value_suffix) {
+    @extend %mbf-readonly-box;
+  }
+
+  // An inline-block link would make the many2one box taller than the others.
+  .o_field_widget.o_readonly_modifier .o_many2one > .text-truncate {
+    display: block !important;
+  }
+
+  // Odoo fades the labels of readonly and empty fields; the box already shows that state.
+  .o_inner_group .o_wrap_label .o_form_label {
+    &.o_form_label_readonly,
+    &.o_form_label_empty,
+    &.o_form_label_false {
+      opacity: 1;
+      font-weight: $font-weight-bold;
+    }
+  }
+}

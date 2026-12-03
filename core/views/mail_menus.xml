@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- base_install_request mở menu Ứng dụng cho mọi người dùng, giới hạn lại cho admin -->
+  <record id="base.menu_management" model="ir.ui.menu">
+    <field name="group_ids" eval="[(6, 0, [ref('base.group_system')])]"/>
+  </record>
+
+  <record id="mail.menu_root_discuss" model="ir.ui.menu">
+    <field name="active" eval="False"/>
+  </record>
+</odoo>

@@ -1,0 +1,25 @@
+$mbf-modal-radius: 20px;
+
+.modal {
+  --modal-border-radius: #{$mbf-modal-radius};
+  --modal-inner-border-radius: #{$mbf-modal-radius - 1px};
+
+  .modal-content {
+    border: 0;
+    box-shadow: 0 18px 48px rgba(15, 23, 42, .22), 0 2px 8px rgba(15, 23, 42, .08);
+  }
+
+  .modal-header {
+    border-top-left-radius: var(--modal-inner-border-radius);
+    border-top-right-radius: var(--modal-inner-border-radius);
+  }
+
+  .modal-footer {
+    border-bottom-left-radius: var(--modal-inner-border-radius);
+    border-bottom-right-radius: var(--modal-inner-border-radius);
+  }
+}
+
+.modal-backdrop.show {
+  backdrop-filter: blur(2px);
+}

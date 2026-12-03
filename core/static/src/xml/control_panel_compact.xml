@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+  <!-- Shown instead of the main buttons when the control panel is crowded, see control_panel_compact.js -->
+  <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+    <xpath expr="//div[hasclass('o_control_panel_main_buttons')]" position="inside">
+      <Dropdown t-if="!env.isSmall" menuClass="'o_cp_buttons_menu'">
+        <button class="btn btn-primary text-nowrap o_cp_buttons_toggle">
+          <i class="fa fa-bars me-1" aria-hidden="true"/>Thao tác
+        </button>
+        <t t-set-slot="content">
+          <t t-slot="control-panel-create-button"/>
+          <t t-slot="layout-buttons"/>
+          <t t-slot="control-panel-always-buttons"/>
+          <t t-if="!env.config.noBreadcrumbs">
+            <t t-slot="control-panel-status-indicator"/>
+          </t>
+          <Refresher t-props="refresherProps"/>
+          <t t-if="!env.config.noBreadcrumbs">
+            <t t-slot="control-panel-additional-actions"/>
+          </t>
+        </t>
+      </Dropdown>
+    </xpath>
+  </t>
+
+</templates>

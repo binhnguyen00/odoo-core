@@ -1,0 +1,70 @@
+// Buttons keep their width so a crowded panel is detected instead of wrapping their labels
+.o_control_panel_main_buttons .btn {
+  white-space: nowrap;
+}
+
+.o_cp_buttons_toggle,
+.o_filter_bar_compact {
+  display: none !important;
+}
+
+.o_control_panel.o_cp_compact_filters {
+  .o_filter_bar > :not(.o_filter_bar_compact) {
+    display: none !important;
+  }
+
+  .o_filter_bar_compact {
+    display: inline-flex !important;
+  }
+}
+
+.o_control_panel.o_cp_compact_buttons {
+  .o_control_panel_main_buttons > :not(.o_cp_buttons_toggle) {
+    display: none !important;
+  }
+
+  .o_cp_buttons_toggle {
+    display: inline-block !important;
+  }
+}
+
+.o_cp_buttons_menu {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 180px;
+  padding: .375rem !important;
+
+  .btn,
+  .o_form_status_indicator_buttons {
+    width: 100%;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .o_form_status_indicator_buttons {
+    flex-direction: column;
+  }
+}
+
+.o_filter_bar_section {
+  padding: .25rem .75rem;
+  color: #6b7a90;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.o_filter_bar_clear_item {
+  color: #c0392b !important;
+}
+
+// Smart buttons sit in the control panel on wide forms, in line with the other buttons
+.o_control_panel .oe_stat_button {
+  height: 36px;
+}

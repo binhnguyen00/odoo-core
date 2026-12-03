@@ -1,0 +1,44 @@
+$mbf-button-radius: 10px;
+$mbf-button-transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;
+
+.btn:not(.btn-link):not(.btn-close):not(.oe_stat_button):not(.o_clear_button):not(.btn-group-item) {
+  --btn-padding-x: 1rem;
+  --btn-padding-y: .4rem;
+  --btn-border-radius: #{$mbf-button-radius};
+  --btn-font-weight: 500;
+  min-height: 36px;
+  letter-spacing: .1px;
+  transition: $mbf-button-transition;
+
+  &:active:not(:disabled):not(.disabled) {
+    transform: scale(.97);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 .22rem rgba(var(--btn-focus-shadow-rgb, 42, 98, 176), .28);
+  }
+
+  &:disabled,
+  &.disabled {
+    opacity: .55;
+  }
+
+  &.btn-sm {
+    --btn-padding-x: .75rem;
+    --btn-padding-y: .25rem;
+    --btn-border-radius: 8px;
+    min-height: 30px;
+  }
+
+  &.btn-lg {
+    --btn-padding-x: 1.4rem;
+    --btn-padding-y: .6rem;
+    --btn-border-radius: 12px;
+    min-height: 44px;
+  }
+}
+
+.o_main_navbar .btn {
+  min-height: 0;
+}

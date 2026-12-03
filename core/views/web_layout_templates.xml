@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template
+    id="custom_web_layout_branding"
+    inherit_id="web.layout"
+    name="Branding Web Layout"
+  >
+
+    <!-- Thay thế SSR Title ban đầu -->
+    <xpath expr="//title" position="replace">
+      <title>Your Title</title>
+    </xpath>
+
+  </template>
+
+  <template
+    id="custom_webclient_bootstrap_theme_color"
+    inherit_id="web.webclient_bootstrap"
+    name="Theme Color"
+  >
+    <xpath expr="//meta[@name='theme-color']" position="attributes">
+      <attribute name="content">#2a62b0</attribute>
+    </xpath>
+  </template>
+
+  <template
+    id="custom_webclient_offline_theme_color"
+    inherit_id="web.webclient_offline"
+    name="Offline Theme Color"
+  >
+    <xpath expr="//style" position="after">
+      <style>
+        .card button {
+          background-color: #2a62b0;
+          border: 1px solid #2a62b0;
+        }
+      </style>
+    </xpath>
+  </template>
+
+</odoo>
