@@ -4,14 +4,10 @@ import os
 import shutil
 import subprocess
 
+import requests
+
 from env import *
 from helpers import *
-
-# Check if psql is available
-if not shutil.which("psql"):
-  error("psql is not available. Please install PostgreSQL client utilities.")
-  sys.exit(1)
-
 
 def pg_env(password=None):
   env = os.environ.copy()
@@ -20,12 +16,16 @@ def pg_env(password=None):
 
 
 def psql(sql_cmd, quiet=True):
+  if not shutil.which("psql"):
+    error("psql is not available. Please install PostgreSQL client utilities.")
+    sys.exit(1)
   execute(f'psql -q -d "{ADMIN_DB}" -h "{DB_HOST}" -p {DB_PORT} -U "{ADMIN_USER}" -c "{sql_cmd}"', env=pg_env(), quiet=quiet)
 
 
 def drop_db():
   info(f"Dropping database '{DB_NAME}' if exists...")
-  psql(f"DROP DATABASE IF EXISTS {DB_NAME}")
+  psql(f"DROP DATABASE IF EXISTS {DB_NAME} WITH (FORCE)")
+  shutil.rmtree(os.path.join(ODOO_DATA_DIR, "filestore", DB_NAME), ignore_errors=True)
   success("Database dropped.")
 
 
@@ -68,56 +68,23 @@ def init():
 
 
 def dump():
+  """Backup qua /web/database/backup của Odoo: file .zip gồm database + filestore"""
   os.makedirs(DUMP_DIR, exist_ok=True)
-  info(f"Dumping database to {DUMP_FILE}...")
-  execute(f'pg_dump -d "{ADMIN_DB}" -U "{DB_ADMIN}" -h "{DB_HOST}" -p {DB_PORT} -F t "{DB_NAME}" > "{DUMP_FILE}"', env=pg_env(DB_PASSWORD))
+  info(f"Backing up database '{DB_NAME}' to {DUMP_FILE}...")
+  response = requests.post(
+    f"{ODOO_URL}/web/database/backup",
+    data={"master_pwd": ODOO_MASTER_PASSWORD, "name": DB_NAME, "backup_format": "zip"},
+    stream=True,
+  )
+  # Odoo trả lỗi dạng trang HTML thay vì file
+  if "octet-stream" not in response.headers.get("Content-Type", ""):
+    error(f"Backup failed: {response.status_code}. Kiểm tra master password, list_db và log Odoo.")
+    sys.exit(1)
+
+  with open(DUMP_FILE, "wb") as f:
+    for chunk in response.iter_content(chunk_size=1024 * 1024):
+      f.write(chunk)
   success(f"Dump completed: {DUMP_FILE}")
-
-
-def restore(file_path):
-  if not os.path.exists(file_path):
-    error(f"Error: File {file_path} does not exist.")
-    sys.exit(1)
-
-  env = pg_env(DB_PASSWORD)
-
-  if file_path.endswith(".zip"):
-    info(f"Extracting zip archive: {file_path}...")
-    shutil.rmtree("./unzip", ignore_errors=True)
-    execute(f'unzip -o "{file_path}" -d ./unzip')
-
-    # Find .sql file
-    sql_file = None
-    for root, _, files in os.walk("./unzip"):
-      for f in files:
-        if f.endswith(".sql"):
-          sql_file = os.path.join(root, f)
-          break
-
-    if not sql_file:
-      error("Error: No .sql file found in archive.")
-      shutil.rmtree("./unzip", ignore_errors=True)
-      sys.exit(1)
-
-    execute(f'psql -h "{DB_HOST}" -p {DB_PORT} -U "{DB_ADMIN}" -d "{DB_NAME}" -f "{sql_file}"', env=env)
-
-    if os.path.exists("./unzip/filestore"):
-      os.makedirs(f"{ODOO_DATA_DIR}/filestore", exist_ok=True)
-      execute(f'cp -r ./unzip/filestore/* "{ODOO_DATA_DIR}/filestore/"')
-
-    shutil.rmtree("./unzip", ignore_errors=True)
-
-  elif file_path.endswith(".tar"):
-    info(f"Restoring database from tar archive: {file_path}...")
-    execute(f'pg_restore -h "{DB_HOST}" -p {DB_PORT} -U "{DB_ADMIN}" -d "{DB_NAME}" "{file_path}"', env=env)
-    os.makedirs(ODOO_DATA_DIR, exist_ok=True)
-    execute(f'tar -xvf "{file_path}" -C "{ODOO_DATA_DIR}" filestore/', check=False)
-
-  else:
-    error("Error: Unsupported file format. Please provide .tar or .zip file.")
-    sys.exit(1)
-
-  success("Restore completed successfully.")
 
 
 def show_help():
@@ -126,8 +93,7 @@ Usage: Manipulating database
   python database.py [COMMAND] [OPTION]
 
 Commands:
-  dump               Dump database
-  restore <file>     Restore database from .tar or .zip
+  dump               Backup database + filestore (.zip) qua API của Odoo
   initial            Initialize Database & Admin User
   init-db            Initialize Database
   init-admin         Initialize Admin User
@@ -145,11 +111,6 @@ def main():
   cmd = sys.argv[1]
   if cmd == "dump":
     dump()
-  elif cmd == "restore":
-    if len(sys.argv) < 3:
-      error("Error: Please specify backup file path to restore.")
-      sys.exit(1)
-    restore(sys.argv[2])
   elif cmd == "initial":
     init()
   elif cmd == "init-db":
